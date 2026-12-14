@@ -2,9 +2,9 @@
 
 import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
 import { ArrowRight, Link2, ListVideo, LoaderCircle } from 'lucide-react'
 import { HeroGallery } from '@/components/hero-gallery'
+import { SiteHeader } from '@/components/site-header'
 
 function getPlaylistId(value: string) {
   try {
@@ -38,22 +38,13 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-        <a href="/" className="flex items-center gap-2.5" aria-label="MakeMyCourse home">
-          <Image
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-0gCPCCx3MQDg4yq23dvvXNQ5eyIC5R.png"
-            alt=""
-            width={44}
-            height={44}
-            unoptimized
-            className="size-11 shrink-0 object-contain"
-          />
-          <span className="text-[17px] font-semibold tracking-tight">MakeMyCourse</span>
-        </a>
-        <span className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
-          <ListVideo size={16} /> YouTube playlist to course
-        </span>
-      </header>
+      <SiteHeader
+        action={
+          <span className="hidden items-center gap-2 text-sm text-muted-foreground md:flex">
+            <ListVideo size={16} /> YouTube playlist to course
+          </span>
+        }
+      />
 
       <section className="mx-auto grid min-h-[calc(100svh-88px)] w-full max-w-7xl items-center gap-10 px-5 py-6 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:gap-8 sm:px-8 sm:py-4 lg:gap-12 lg:py-8">
         <div className="max-w-xl">

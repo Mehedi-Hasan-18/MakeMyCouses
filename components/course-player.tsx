@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import useSWR from 'swr'
 import { ArrowLeft, Check, CircleAlert, Clock3, Play, RotateCcw } from 'lucide-react'
+import { SiteHeader } from '@/components/site-header'
+import { saveMyCourse } from '@/lib/my-courses'
 import type { PlaylistCourse } from '@/lib/youtube'
 
 type CoursePlayerProps = { playlistId: string }
@@ -121,6 +123,16 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
     if (progressReady) localStorage.setItem(storageKey, JSON.stringify(completed))
   }, [completed, progressReady, storageKey])
 
+  // Keep the course in "My courses" and refresh its details whenever it is opened.
+  useEffect(() => {
+    saveMyCourse({
+      playlistId: course.playlistId,
+      title: course.title,
+      thumbnail: course.videos[0]?.thumbnail ?? '',
+      moduleCount: course.videos.length,
+    })
+  }, [course])
+
   function toggleCompleted(videoId: string) {
     setCompleted((current) => current.includes(videoId) ? current.filter((id) => id !== videoId) : [...current, videoId])
   }
@@ -131,24 +143,15 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="MakeMyCourse home">
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-0gCPCCx3MQDg4yq23dvvXNQ5eyIC5R.png"
-              alt=""
-              width={44}
-              height={44}
-              unoptimized
-              className="size-11 shrink-0 object-contain"
-            />
-            <span className="text-[17px] font-semibold tracking-tight">MakeMyCourse</span>
-          </Link>
-          <Link href="/" className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+      <SiteHeader
+        bordered
+        containerClassName="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8"
+        action={
+          <Link href="/" className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <ArrowLeft size={16} /> New playlist
           </Link>
-        </div>
-      </header>
+        }
+      />
 
       <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-10">
         <div className="mb-7 max-w-3xl">
