@@ -50,7 +50,7 @@ export default function HomePage() {
         <div className="max-w-xl">
           <h1 className="max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[4.25rem]">
             Turn any playlist into a{' '}
-            <span className="relative inline-block text-primary">
+            <span className="relative inline-block italic text-primary">
               course
               <svg
                 aria-hidden="true"
@@ -59,11 +59,12 @@ export default function HomePage() {
                 className="pointer-events-none absolute -bottom-[0.08em] left-0 h-[0.18em] w-full text-primary/55"
               >
                 <path
-                  d="M2 6C45 12 155 12 198 6"
+                  d="M2 8 L22 3 L42 8 L62 3 L82 8 L102 3 L122 8 L142 3 L162 8 L182 3 L198 8"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="3"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
                   className="underline-curve"
                 />
@@ -78,7 +79,7 @@ export default function HomePage() {
           <form onSubmit={handleSubmit} className="mt-8 max-w-xl">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
               <div className="glow-field min-w-0 flex-1 rounded-full">
-                <div className="flex min-w-0 items-center gap-3 rounded-full border border-border bg-card px-4">
+                <div className="flex h-12 min-w-0 items-center gap-3 rounded-full border border-border bg-card px-4">
                   <Link2 size={19} className="shrink-0 text-muted-foreground" aria-hidden="true" />
                   <input
                     id="playlist-url"
@@ -91,7 +92,7 @@ export default function HomePage() {
                     placeholder="Paste Youtube playlist link"
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'playlist-error' : undefined}
-                    className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/75"
+                    className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/75"
                   />
                 </div>
               </div>
