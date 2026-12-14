@@ -76,43 +76,43 @@ export default function HomePage() {
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 max-w-xl">
-            <label htmlFor="playlist-url" className="mb-2.5 block text-sm font-semibold">YouTube playlist link</label>
-            <div className="flex flex-col gap-2 rounded-full border border-border bg-card p-2 lg:flex-row lg:items-center">
-              <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
-                <Link2 size={19} className="shrink-0 text-muted-foreground" aria-hidden="true" />
-                <input
-                  id="playlist-url"
-                  type="url"
-                  inputMode="url"
-                  autoComplete="url"
-                  value={playlistUrl}
-                  onChange={(event) => setPlaylistUrl(event.target.value)}
-                  placeholder="https://youtube.com/playlist?list=..."
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={error ? 'playlist-error' : 'playlist-help'}
-                  className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/75"
-                />
+            <div className="glow-field rounded-full">
+              <div className="flex flex-col gap-2 rounded-full border border-border bg-card p-2 lg:flex-row lg:items-center">
+                <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
+                  <Link2 size={19} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <input
+                    id="playlist-url"
+                    type="url"
+                    inputMode="url"
+                    autoComplete="url"
+                    aria-label="YouTube playlist link"
+                    value={playlistUrl}
+                    onChange={(event) => setPlaylistUrl(event.target.value)}
+                    placeholder="Paste Youtube playlist link"
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? 'playlist-error' : undefined}
+                    className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/75"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={isBuilding}
+                  aria-busy={isBuilding}
+                  aria-label={isBuilding ? 'Building your course' : 'Build course'}
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Build course
+                  {isBuilding ? (
+                    <LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight size={16} aria-hidden="true" />
+                  )}
+                </button>
               </div>
-              <button
-                type="submit"
-                disabled={isBuilding}
-                aria-busy={isBuilding}
-                aria-label={isBuilding ? 'Building your course' : 'Build course'}
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                Build course
-                {isBuilding ? (
-                  <LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
-                ) : (
-                  <ArrowRight size={16} aria-hidden="true" />
-                )}
-              </button>
             </div>
             {error ? (
               <p id="playlist-error" className="mt-2.5 text-sm text-primary" role="alert">{error}</p>
-            ) : (
-              <p id="playlist-help" className="mt-2.5 text-sm text-muted-foreground">Paste a public playlist link to get started.</p>
-            )}
+            ) : null}
           </form>
 
         </div>

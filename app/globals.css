@@ -111,3 +111,64 @@
     stroke-dashoffset: 0;
   }
 }
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.glow-field {
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px;
+}
+
+.glow-field::before,
+.glow-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent,
+    var(--primary),
+    transparent 25%
+  );
+  animation: glow-spin 4s linear infinite;
+  pointer-events: none;
+}
+
+/* crisp 1px animated border */
+.glow-field::before {
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* soft outer glow */
+.glow-field::after {
+  z-index: -1;
+  filter: blur(16px);
+  opacity: 0.6;
+}
+
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-field::before,
+  .glow-field::after {
+    animation: none;
+  }
+}
