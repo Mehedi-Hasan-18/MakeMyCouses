@@ -32,7 +32,7 @@ export function SiteHeader({
             unoptimized
             className="size-11 shrink-0 object-contain"
           />
-          <span className="text-[17px] font-semibold tracking-tight">MakeMyCourse</span>
+          <span className="text-[17px] font-semibold italic tracking-tight text-primary">MakeMyCourse</span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
           {action}
