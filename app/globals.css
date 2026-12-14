@@ -52,23 +52,23 @@
   --background: #101411;
   --foreground: #f0f3ef;
   --card: #202720;
-  --primary: #ee735d;
+  --primary: #1da6f5;
   --primary-foreground: #101411;
   --muted: #202720;
   --muted-foreground: #a4ada6;
   --border: #202720;
   --input: #202720;
-  --ring: #ee735d;
-  --destructive: #ee735d;
+  --ring: #1da6f5;
+  --destructive: #1da6f5;
   --radius: 0.75rem;
   --sidebar: #202720;
   --sidebar-foreground: #f0f3ef;
-  --sidebar-primary: #ee735d;
+  --sidebar-primary: #1da6f5;
   --sidebar-primary-foreground: #101411;
   --sidebar-accent: #202720;
   --sidebar-accent-foreground: #f0f3ef;
   --sidebar-border: #202720;
-  --sidebar-ring: #ee735d;
+  --sidebar-ring: #1da6f5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -87,5 +87,27 @@
   button,
   input {
     font: inherit;
+  }
+}
+
+@keyframes draw-underline {
+  from {
+    stroke-dashoffset: 210;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.underline-curve {
+  stroke-dasharray: 210;
+  stroke-dashoffset: 210;
+  animation: draw-underline 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .underline-curve {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

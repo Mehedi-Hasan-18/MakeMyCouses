@@ -69,6 +69,7 @@ export default function HomePage() {
                   strokeWidth="3"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
+                  className="underline-curve"
                 />
               </svg>
             </span>
