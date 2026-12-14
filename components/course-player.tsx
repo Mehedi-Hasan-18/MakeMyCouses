@@ -28,7 +28,7 @@ export function CoursePlayer({ playlistId }: CoursePlayerProps) {
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-primary"><CircleAlert size={22} /></span>
           <h1 className="mt-5 text-2xl font-semibold tracking-tight">Couldn&apos;t load this course</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{error.message}</p>
-          <Link href="/" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
+          <Link href="/" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
             <ArrowLeft size={16} /> Try another playlist
           </Link>
         </section>
@@ -147,7 +147,7 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
         bordered
         containerClassName="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8"
         action={
-          <Link href="/" className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <Link href="/" className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <ArrowLeft size={16} /> New playlist
           </Link>
         }
@@ -186,14 +186,14 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
                 <button
                   onClick={() => toggleCompleted(activeVideo.videoId)}
                   aria-pressed={completed.includes(activeVideo.videoId)}
-                  className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${completed.includes(activeVideo.videoId) ? 'bg-muted text-foreground' : 'bg-primary text-primary-foreground hover:opacity-90'}`}
+                  className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${completed.includes(activeVideo.videoId) ? 'bg-muted text-foreground' : 'bg-primary text-primary-foreground hover:opacity-90'}`}
                 >
                   {completed.includes(activeVideo.videoId) ? <><Check size={17} /> Completed</> : <><Check size={17} /> Mark complete</>}
                 </button>
               </div>
             )}
             {activeIndex < course.videos.length - 1 && (
-              <button onClick={selectNext} className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <button onClick={selectNext} className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <Play size={15} /> Next module
               </button>
             )}
@@ -211,7 +211,7 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
               <div className="mt-2.5 flex items-center justify-between text-sm text-muted-foreground">
                 <span>{completed.length} of {course.videos.length} completed</span>
                 {completed.length > 0 && (
-                  <button className="inline-flex items-center gap-1.5 rounded px-1 py-0.5 hover:text-foreground" onClick={() => setCompleted([])} aria-label="Reset course progress">
+                  <button className="inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 hover:text-foreground" onClick={() => setCompleted([])} aria-label="Reset course progress">
                     <RotateCcw size={13} /> Reset
                   </button>
                 )}
@@ -226,7 +226,7 @@ function CourseContent({ course }: { course: PlaylistCourse }) {
                     <button
                       onClick={() => setActiveVideoId(video.videoId)}
                       aria-current={isActive ? 'step' : undefined}
-                      className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       <span className="relative h-[52px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-muted">
                         <Image src={video.thumbnail} alt="" fill sizes="88px" className="object-cover" unoptimized />
