@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { BookOpen, Clock3, Play, Plus, Trash2 } from 'lucide-react'
@@ -8,10 +8,21 @@ import { SiteHeader } from '@/components/site-header'
 import { getCourseProgress, removeMyCourse, type CourseProgress, type SavedCourse } from '@/lib/my-courses'
 import { useMyCourses } from '@/lib/use-my-courses'
 
+const PAGE_SIZE = 5
+
 export function MyCourses() {
   const courses = useMyCourses()
   const [isReady, setIsReady] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const loadMoreRef = useRef<HTMLDivElement>(null)
   const [, refreshProgress] = useState(0)
+
+  const visibleCourses = courses.slice(0, visibleCount)
+  const hasMore = visibleCount < courses.length
+
+  const loadMore = useCallback(() => {
+    setVisibleCount((count) => Math.min(count + PAGE_SIZE, courses.length))
+  }, [courses.length])
 
   useEffect(() => {
     setIsReady(true)
@@ -23,6 +34,22 @@ export function MyCourses() {
       window.removeEventListener('storage', refresh)
     }
   }, [])
+
+  useEffect(() => {
+    if (!hasMore) return
+    const sentinel = loadMoreRef.current
+    if (!sentinel) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadMore()
+      },
+      { rootMargin: '240px 0px' },
+    )
+
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasMore, isReady, loadMore])
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -43,7 +70,7 @@ export function MyCourses() {
           </div>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Plus size={16} aria-hidden="true" /> Add course
           </Link>
@@ -55,7 +82,7 @@ export function MyCourses() {
           <EmptyState />
         ) : (
           <ul className="mt-8 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course) => (
+            {visibleCourses.map((course) => (
               <li key={course.playlistId}>
                 <CourseCard
                   course={course}
@@ -65,6 +92,18 @@ export function MyCourses() {
               </li>
             ))}
           </ul>
+        )}
+
+        {isReady && hasMore && (
+          <div ref={loadMoreRef} className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={loadMore}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Load more courses
+            </button>
+          </div>
         )}
       </div>
     </main>
@@ -162,7 +201,7 @@ function EmptyState() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <Plus size={16} aria-hidden="true" /> Build your first course
       </Link>

@@ -53,7 +53,26 @@ export default function HomePage() {
             Learn by doing, at your own pace
           </p>
           <h1 className="max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[4.25rem]">
-            Turn any playlist into a <span className="text-primary">course.</span>
+            Turn any playlist into a{' '}
+            <span className="relative inline-block text-primary">
+              course
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-[0.08em] left-0 h-[0.18em] w-full text-primary/55"
+              >
+                <path
+                  d="M2 6C45 12 155 12 198 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </span>
+            <span className="text-primary">.</span>
           </h1>
           <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             Follow each lesson, keep your place, and make steady progress.
