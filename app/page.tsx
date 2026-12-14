@@ -48,10 +48,6 @@ export default function HomePage() {
 
       <section className="mx-auto grid min-h-[calc(100svh-88px)] w-full max-w-7xl items-center gap-10 px-5 py-6 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:gap-8 sm:px-8 sm:py-4 lg:gap-12 lg:py-8">
         <div className="max-w-xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-muted-foreground">
-            <span className="size-2 rounded-full bg-primary" />
-            Learn by doing, at your own pace
-          </p>
           <h1 className="max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[4.25rem]">
             Turn any playlist into a{' '}
             <span className="relative inline-block text-primary">
