@@ -46,10 +46,11 @@ export default function HomePage() {
         }
       />
 
-      <section className="mx-auto grid min-h-[calc(100svh-88px)] w-full max-w-7xl items-center gap-10 px-5 py-6 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:gap-8 sm:px-8 sm:py-4 lg:gap-12 lg:py-8">
-        <div className="max-w-xl">
-          <h1 className="max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[4.25rem]">
+      <section className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-8 sm:px-8 sm:pt-12 lg:pt-16">
+        <div className="w-full max-w-5xl text-center">
+          <h1 className="text-balance text-4xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[4.25rem]">
             Turn any playlist into a{' '}
+            <br className="hidden sm:inline" />
             <span className="relative inline-block italic text-primary">
               course
               <svg
@@ -72,11 +73,11 @@ export default function HomePage() {
             </span>
             <span className="text-primary">.</span>
           </h1>
-          <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-5 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             Follow each lesson, keep your place, and make steady progress.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 max-w-xl">
+          <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl text-left">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
               <div className="glow-field min-w-0 flex-1 rounded-full">
                 <div className="flex h-12 min-w-0 items-center gap-3 rounded-full border border-border bg-card px-4">
@@ -117,7 +118,9 @@ export default function HomePage() {
           </form>
 
         </div>
+      </section>
 
+      <section aria-label="YouTube thumbnails" className="mt-10 w-full sm:mt-14">
         <HeroGallery />
       </section>
     </main>
