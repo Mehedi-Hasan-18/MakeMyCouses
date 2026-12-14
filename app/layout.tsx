@@ -39,7 +39,7 @@ export default function RootLayout({
     <html lang="en" className={`${ibmPlexSans.variable} bg-background`}>
       <body className="font-sans">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <Analytics />
       </body>
     </html>
   )
